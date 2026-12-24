@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import { SYSTEM_PROMPT } from "../prompts/system.js";
 import { TOOL_DECLARATIONS, executarFerramenta, ContextoAgente } from "../tools/index.js";
 
-export class FLCopilotAgent {
+export class FLAgentMusic {
   private ai: GoogleGenAI | null = null;
   private modelo: string;
   private temperatura: number;
@@ -35,7 +35,7 @@ export class FLCopilotAgent {
     // Fallback caso chave Gemini não esteja configurada no ambiente local
     if (!this.ai) {
       return {
-        texto: `[FL Copilot Local - Sem Chave Gemini Configurada em .env]\nRecebido: "${mensagemUsuario}". Configure GEMINI_API_KEY no arquivo .env para ativar a inteligência generativa com function calling. As ferramentas determinísticas (gerador de MIDI, analisador de WAV) estão 100% operacionais e testadas.`,
+        texto: `[fl_agent_music Local - Sem Chave Gemini Configurada em .env]\nRecebido: "${mensagemUsuario}". Configure GEMINI_API_KEY no arquivo .env para ativar a inteligência generativa com function calling. As ferramentas determinísticas (gerador de MIDI, analisador de WAV) estão 100% operacionais e testadas.`,
         historicoAtualizado: [...historico, { role: "user", parts: [{ text: mensagemUsuario }] }]
       };
     }
@@ -87,7 +87,7 @@ export class FLCopilotAgent {
         const msg = String(ultimoErro?.message || ultimoErro);
         if (msg.includes("503") || msg.includes("UNAVAILABLE")) {
           return {
-            texto: "⚠️ Os servidores do Gemini estão enfrentando uma alta demanda momentânea no modelo selecionado (código 503). O FL Copilot tentou alternativas com backoff. Por favor, aguarde alguns segundos e tente novamente.",
+            texto: "⚠️ Os servidores do Gemini estão enfrentando uma alta demanda momentânea no modelo selecionado (código 503). O fl_agent_music tentou alternativas com backoff. Por favor, aguarde alguns segundos e tente novamente.",
             historicoAtualizado: contents
           };
         }

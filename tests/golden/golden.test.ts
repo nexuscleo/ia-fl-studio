@@ -4,7 +4,7 @@ import { MemoriaProjetoManager } from "../../packages/agent/src/memory/projeto.j
 import * as path from "path";
 import * as fs from "fs";
 
-describe("Suíte Golden - Casos de Referência FL Copilot", () => {
+describe("Suíte Golden - Casos de Referência fl_agent_music", () => {
   const testDir = path.resolve(process.cwd(), "projetos_golden");
   const ctx: ContextoAgente = {
     nomeProjeto: "GoldenTestProject",

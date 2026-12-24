@@ -2,21 +2,21 @@ import * as http from "http";
 import * as crypto from "crypto";
 import * as path from "path";
 import pino from "pino";
-import { ChatRequestSchema } from "@fl-copilot/shared";
-import { FLCopilotAgent } from "./gemini/copilot.js";
+import { ChatRequestSchema } from "@fl-agent-music/shared";
+import { FLAgentMusic } from "./gemini/agent.js";
 import { MemoriaProjetoManager } from "./memory/projeto.js";
 import { ContextoAgente } from "./tools/index.js";
 
-export interface CopilotServerOptions {
+export interface AgentServerOptions {
   port?: number;
   host?: string;
   token?: string;
   pastaProjetos?: string;
   diretorioSaidaMidi?: string;
-  agent?: FLCopilotAgent;
+  agent?: FLAgentMusic;
 }
 
-export interface CopilotServerInstance {
+export interface AgentServerInstance {
   server: http.Server;
   port: number;
   host: string;
@@ -34,7 +34,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 function extrairToken(req: http.IncomingMessage): string | null {
-  const headerToken = req.headers["x-copilot-token"];
+  const headerToken = req.headers["x-fl-agent-token"];
   if (typeof headerToken === "string" && headerToken.trim()) {
     return headerToken.trim();
   }
@@ -88,22 +88,22 @@ function lerCorpoJson(req: http.IncomingMessage): Promise<unknown> {
 }
 
 /**
- * Cria e inicia o servidor HTTP local (127.0.0.1) do FL Copilot (Portão 2 -> Fase 3 VST3).
+ * Cria e inicia o servidor HTTP local (127.0.0.1) do fl_agent_music (Portão 2 -> Fase 3 VST3).
  * Exige token local para qualquer operação além de GET /health.
  */
-export async function createCopilotServer(
-  options: CopilotServerOptions = {}
-): Promise<CopilotServerInstance> {
+export async function createAgentServer(
+  options: AgentServerOptions = {}
+): Promise<AgentServerInstance> {
   const host = options.host || "127.0.0.1";
-  const requestedPort = options.port ?? Number(process.env.FL_COPILOT_PORT ?? 47832);
+  const requestedPort = options.port ?? Number(process.env.FL_AGENT_PORT ?? 47832);
   const token =
     options.token ||
-    process.env.FL_COPILOT_TOKEN ||
+    process.env.FL_AGENT_TOKEN ||
     crypto.randomBytes(24).toString("hex");
 
-  const logger = pino({ name: "fl-copilot-server", level: process.env.LOG_LEVEL || "info" });
+  const logger = pino({ name: "fl-agent-music-server", level: process.env.LOG_LEVEL || "info" });
   const memoriaManager = new MemoriaProjetoManager(options.pastaProjetos);
-  const agent = options.agent ?? new FLCopilotAgent();
+  const agent = options.agent ?? new FLAgentMusic();
 
   const server = http.createServer(async (req, res) => {
     const inicio = Date.now();
@@ -129,7 +129,7 @@ export async function createCopilotServer(
         logger.warn({ method, pathname }, "Tentativa de acesso não autorizada");
         enviarJson(res, 401, {
           ok: false,
-          erro: "Não autorizado. Envie o token local no cabeçalho X-Copilot-Token ou Authorization: Bearer."
+          erro: "Não autorizado. Envie o token local no cabeçalho X-FL-Agent-Token ou Authorization: Bearer."
         });
         return;
       }
@@ -194,7 +194,7 @@ export async function createCopilotServer(
       logger.error({ err: err?.message, method, pathname }, "Erro interno no servidor local");
       enviarJson(res, 500, {
         ok: false,
-        erro: "Erro interno ao processar a requisição no FL Copilot."
+        erro: "Erro interno ao processar a requisição no fl_agent_music."
       });
     }
   });

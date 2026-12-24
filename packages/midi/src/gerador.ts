@@ -1,5 +1,5 @@
 import { Midi } from "@tonejs/midi";
-import { GerarMidiInput, GerarMidiInputSchema } from "@fl-copilot/shared";
+import { GerarMidiInput, GerarMidiInputSchema } from "@fl-agent-music/shared";
 import { resolverNotasAcorde, aplicarVoicing } from "./teoria.js";
 import * as fs from "fs";
 import * as path from "path";

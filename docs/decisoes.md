@@ -1,4 +1,4 @@
-# Registro de Decisões Arquiteturais — FL Copilot
+# Registro de Decisões Arquiteturais — fl_agent_music
 
 ## Decisão 1: Arquitetura Monorepo e Separação Cérebro × Casca
 - **Contexto**: O projeto prevê interface desktop Electron (Fase 1), controle por MIDI script (Fase 2) e casca VST3 em JUCE (Fase 3).
@@ -8,7 +8,7 @@
 ## Decisão 2: Determinismo em Teoria Musical e Análise Acústica
 - **Contexto**: Modelos LLM frequentemente alucinam números brutos de MIDI, frequências contínuas ou métricas de áudio.
 - **Decisão**: 
-  1. A geração de notas, voicings, arpejos e quantização ocorre no motor determinístico `@fl-copilot/midi`.
+  1. A geração de notas, voicings, arpejos e quantização ocorre no motor determinístico `@fl-agent-music/midi`.
   2. A análise de áudio (LUFS, True Peak, Crest Factor, FFT/bandas) ocorre em Python (`bridge/audio/analisador.py`).
   3. O modelo Gemini atua estritamente decidindo a intenção musical, interpretando os dados medidos e prescrevendo receitas.
 
@@ -23,5 +23,5 @@
 ## Decisão 5: Serviço Local HTTP (Portão 2) e Casca VST3 em JUCE 8
 - **Contexto**: Avanço para a Fase 3 (`FL_GEMINI.md`, Seções 17 e 19) mantendo a regra de separação cérebro × casca.
 - **Decisão**:
-  1. Exposição do agente em `packages/agent/src/server.ts` estritamente em `127.0.0.1` com autenticação por token local (`X-Copilot-Token` / `Authorization: Bearer`) e validação Zod via `ChatRequestSchema`.
-  2. Criação da casca VST3 em `apps/vst/` usando JUCE 8.0.4 (`FetchContent` via CMake), com `processBlock` pass-through puro e cliente HTTP assíncrono (`CopilotClient`) em thread separada.
+  1. Exposição do agente em `packages/agent/src/server.ts` estritamente em `127.0.0.1` com autenticação por token local (`X-FL-Agent-Token` / `Authorization: Bearer`) e validação Zod via `ChatRequestSchema`.
+  2. Criação da casca VST3 em `apps/vst/` usando JUCE 8.0.4 (`FetchContent` via CMake), com `processBlock` pass-through puro e cliente HTTP assíncrono (`AgentClient`) em thread separada.

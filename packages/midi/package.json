@@ -1,5 +1,5 @@
 {
-  "name": "@fl-copilot/midi",
+  "name": "@fl-agent-music/midi",
   "version": "0.1.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,7 +13,7 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@fl-copilot/shared": "workspace:*",
+    "@fl-agent-music/shared": "workspace:*",
     "@tonejs/midi": "^2.0.28"
   },
   "devDependencies": {

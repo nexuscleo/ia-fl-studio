@@ -3,13 +3,13 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
-#include "CopilotClient.h"
+#include "AgentClient.h"
 
-class FLCopilotAudioProcessorEditor : public juce::AudioProcessorEditor
+class FLAgentMusicAudioProcessorEditor : public juce::AudioProcessorEditor
 {
 public:
-    explicit FLCopilotAudioProcessorEditor(FLCopilotAudioProcessor&);
-    ~FLCopilotAudioProcessorEditor() override = default;
+    explicit FLAgentMusicAudioProcessorEditor(FLAgentMusicAudioProcessor&);
+    ~FLAgentMusicAudioProcessorEditor() override = default;
 
     void paint(juce::Graphics&) override;
     void resized() override;
@@ -19,7 +19,7 @@ private:
     void enviarMensagem(const juce::String& texto);
     void adicionarLogChat(const juce::String& autor, const juce::String& texto);
 
-    FLCopilotAudioProcessor& audioProcessor;
+    FLAgentMusicAudioProcessor& audioProcessor;
 
     juce::Label tituloLabel;
     juce::Label statusLabel;
@@ -43,5 +43,5 @@ private:
     juce::var historicoConversa;
     bool aguardandoResposta = false;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FLCopilotAudioProcessorEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FLAgentMusicAudioProcessorEditor)
 };

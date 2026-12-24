@@ -1,11 +1,11 @@
 #  Assistente de IA para FL Studio 21
 
-Copiloto inteligente de produção musical ao lado do FL Studio 21, especializado em **synthwave** e **ambient**, utilizando a API do Gemini e focado exclusivamente em **plugins nativos do FL Studio 21**.
+Agente inteligente de produção musical ao lado do FL Studio 21, especializado em **synthwave** e **ambient**, utilizando a API do Gemini e focado exclusivamente em **plugins nativos do FL Studio 21**.
 
 ## Estrutura do Projeto
 
 ```
-fl-copilot/
+fl-agent-music/
 ├─ packages/
 │  ├─ shared/        # Schemas Zod, tipos TypeScript compartilhados, validações
 │  ├─ midi/          # Motor determinístico de teoria musical e exportação .mid (@tonejs/midi)

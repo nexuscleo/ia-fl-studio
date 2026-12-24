@@ -1,6 +1,6 @@
 import * as fs from "fs";
 import * as path from "path";
-import { ProjetoMemoria, ProjetoMemoriaSchema } from "@fl-copilot/shared";
+import { ProjetoMemoria, ProjetoMemoriaSchema } from "@fl-agent-music/shared";
 
 export class MemoriaProjetoManager {
   private pastaProjetos: string;

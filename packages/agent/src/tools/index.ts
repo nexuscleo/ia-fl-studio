@@ -8,8 +8,8 @@ import {
   ReceitaSom,
   ReceitaSomSchema,
   ToolResponse
-} from "@fl-copilot/shared";
-import { gerarArquivosMidi } from "@fl-copilot/midi";
+} from "@fl-agent-music/shared";
+import { gerarArquivosMidi } from "@fl-agent-music/midi";
 import { MemoriaProjetoManager } from "../memory/projeto.js";
 
 export interface ContextoAgente {
@@ -210,7 +210,7 @@ export const TOOL_DECLARATIONS = [
   },
   {
     name: "listar_plugins_mapeados",
-    description: "Lista os plugins nativos do FL Studio 21 homologados e suportados pelo copiloto.",
+    description: "Lista os plugins nativos do FL Studio 21 homologados e suportados pelo agente.",
     parameters: {
       type: "OBJECT",
       properties: {}

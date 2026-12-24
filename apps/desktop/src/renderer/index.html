@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>FL Copilot</title>
+  <title>fl_agent_music</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background-color: #121318; color: #e1e3e8; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
@@ -42,7 +42,7 @@
 
   <header>
     <div class="top-bar">
-      <div class="brand">🎹 FL COPILOT <span>v0.1</span></div>
+      <div class="brand">🎹 FL_AGENT_MUSIC <span>v0.1</span></div>
       <div id="status-badge" class="status-badge">Verificando...</div>
     </div>
     <div class="project-info">
@@ -59,7 +59,7 @@
   </div>
 
   <div id="chat-box">
-    <div class="msg agent">Olá! Sou o <strong>FL Copilot</strong>, seu parceiro de produção ao lado do FL Studio 21.<br><br>Você pode me pedir progressões de acordes e arpejos em MIDI (prontos para arrastar ao Piano Roll), design de som para plugins nativos (Sytrus, 3x Osc) ou conselhos de mixagem com base em medições reais de WAV.</div>
+    <div class="msg agent">Olá! Sou o <strong>fl_agent_music</strong>, seu parceiro de produção ao lado do FL Studio 21.<br><br>Você pode me pedir progressões de acordes e arpejos em MIDI (prontos para arrastar ao Piano Roll), design de som para plugins nativos (Sytrus, 3x Osc) ou conselhos de mixagem com base em medições reais de WAV.</div>
   </div>
 
   <footer>
@@ -82,9 +82,9 @@
 
     // Carregar status e projeto
     async function inicializar() {
-      if (!window.flCopilot) return;
+      if (!window.flAgentMusic) return;
       try {
-        const status = await window.flCopilot.obterStatus();
+        const status = await window.flAgentMusic.obterStatus();
         if (status.geminiConfigurado) {
           statusBadge.textContent = "● Gemini Conectado";
           statusBadge.className = "status-badge";
@@ -93,7 +93,7 @@
           statusBadge.className = "status-badge offline";
         }
 
-        const proj = await window.flCopilot.carregarProjeto(projectNameInput.value);
+        const proj = await window.flAgentMusic.carregarProjeto(projectNameInput.value);
         atualizarMetaProjeto(proj);
       } catch (err) {
         console.error(err);
@@ -128,7 +128,7 @@
       chatBox.scrollTop = chatBox.scrollHeight;
 
       try {
-        const res = await window.flCopilot.enviarMensagem({
+        const res = await window.flAgentMusic.enviarMensagem({
           nomeProjeto: projectNameInput.value,
           mensagem: texto,
           historico
@@ -150,7 +150,7 @@
     });
 
     btnOpenMidi.addEventListener("click", () => {
-      window.flCopilot.abrirPastaMidi(projectNameInput.value);
+      window.flAgentMusic.abrirPastaMidi(projectNameInput.value);
     });
 
     btnSynthwavePreset.addEventListener("click", () => {

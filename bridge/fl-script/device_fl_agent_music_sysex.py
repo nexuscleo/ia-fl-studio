@@ -1,7 +1,7 @@
-# name=FL Copilot Device Bridge
-# url=https://github.com/cleomar/fl-copilot
+# name=fl_agent_music Device Bridge
+# url=https://github.com/cleomar/fl-agent-music
 """
-bridge/fl-script/device_fl_copilot.py
+bridge/fl-script/device_fl_agent_music_sysex.py
 Script de Dispositivo MIDI para rodar no ambiente Python embutido do FL Studio 21.
 Recebe comandos em quadros SysEx (ID não comercial 0x7D) e responde com estados e acks.
 Suporta allowlist estrita: mixer.set_volume, mixer.set_pan, transporte, plugin.listar_parametros.
@@ -23,12 +23,12 @@ except ImportError:
 MANUFACTURER_ID = 0x7D
 
 def OnInit():
-    print("[FL Copilot Bridge] Inicializado no FL Studio 21.")
+    print("[fl_agent_music Bridge] Inicializado no FL Studio 21.")
     if FL_STUDIO_ENV:
-        print("[FL Copilot Bridge] Dispositivo pronto para conexões SysEx.")
+        print("[fl_agent_music Bridge] Dispositivo pronto para conexões SysEx.")
 
 def OnDeInit():
-    print("[FL Copilot Bridge] Desconectado.")
+    print("[fl_agent_music Bridge] Desconectado.")
 
 def processar_requisicao(req_json_str):
     try:
@@ -91,4 +91,4 @@ def OnSysEx(msg):
             resp_bytes = bytearray([0xF0, MANUFACTURER_ID]) + bytearray(resp_json.encode("ascii")) + bytearray([0xF7])
             device.sendSysexMessage(resp_bytes)
     except Exception as err:
-        print(f"[FL Copilot Bridge] Erro ao decodificar SysEx: {err}")
+        print(f"[fl_agent_music Bridge] Erro ao decodificar SysEx: {err}")

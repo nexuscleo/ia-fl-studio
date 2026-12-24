@@ -1,13 +1,13 @@
-#include "CopilotClient.h"
+#include "AgentClient.h"
 #include <juce_events/juce_events.h>
 #include <thread>
 
-void CopilotClient::verificarSaude(
+void AgentClient::verificarSaude(
     const juce::String& baseUrl,
-    std::function<void(CopilotHealthResult)> onComplete)
+    std::function<void(AgentHealthResult)> onComplete)
 {
     std::thread([baseUrl, onComplete = std::move(onComplete)]() mutable {
-        CopilotHealthResult resultado;
+        AgentHealthResult resultado;
 
         juce::URL url(baseUrl + "/health");
         int statusCode = 0;
@@ -45,16 +45,16 @@ void CopilotClient::verificarSaude(
     }).detach();
 }
 
-void CopilotClient::enviarChat(
+void AgentClient::enviarChat(
     const juce::String& baseUrl,
     const juce::String& token,
     const juce::String& nomeProjeto,
     const juce::String& mensagem,
     const juce::var& historico,
-    std::function<void(CopilotChatResult)> onComplete)
+    std::function<void(AgentChatResult)> onComplete)
 {
     std::thread([baseUrl, token, nomeProjeto, mensagem, historico, onComplete = std::move(onComplete)]() mutable {
-        CopilotChatResult resultado;
+        AgentChatResult resultado;
 
         auto* payloadObj = new juce::DynamicObject();
         payloadObj->setProperty("nomeProjeto", nomeProjeto);
@@ -65,7 +65,7 @@ void CopilotClient::enviarChat(
         juce::String jsonBody = juce::JSON::toString(payloadVar, true);
 
         juce::URL url = juce::URL(baseUrl + "/chat").withPOSTData(jsonBody);
-        juce::String extraHeaders = "Content-Type: application/json\r\nX-Copilot-Token: " + token + "\r\n";
+        juce::String extraHeaders = "Content-Type: application/json\r\nX-FL-Agent-Token: " + token + "\r\n";
 
         int statusCode = 0;
         auto stream = url.createInputStream(

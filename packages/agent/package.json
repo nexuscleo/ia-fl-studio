@@ -1,5 +1,5 @@
 {
-  "name": "@fl-copilot/agent",
+  "name": "@fl-agent-music/agent",
   "version": "0.1.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,8 +15,8 @@
     "server": "node dist/server-cli.js"
   },
   "dependencies": {
-    "@fl-copilot/shared": "workspace:*",
-    "@fl-copilot/midi": "workspace:*",
+    "@fl-agent-music/shared": "workspace:*",
+    "@fl-agent-music/midi": "workspace:*",
     "@google/genai": "^3.6.1",
     "dotenv": "^16.4.7",
     "pino": "^9.5.0"

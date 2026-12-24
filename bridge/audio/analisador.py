@@ -1,6 +1,6 @@
 """
 bridge/audio/analisador.py
-Analisador determinístico de áudio WAV para o FL Copilot.
+Analisador determinístico de áudio WAV para o fl_agent_music.
 Mede métricas acústicas, loudness (ITU-R BS.1770), True Peak, Crest Factor e balanço espectral por bandas.
 Compatível com Python nativo e bibliotecas científicas (numpy, scipy, pyloudnorm, soundfile).
 Possui fallback determinístico em caso de ausência de módulos pesados.

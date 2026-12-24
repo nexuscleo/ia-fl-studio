@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as dotenv from "dotenv";
-import { createCopilotServer } from "./server.js";
+import { createAgentServer } from "./server.js";
 
 // Garante que o cwd aponte para a raiz do monorepo mesmo via `pnpm --filter`
 if (!fs.existsSync(path.resolve(process.cwd(), "pnpm-workspace.yaml"))) {
@@ -14,9 +14,9 @@ if (!fs.existsSync(path.resolve(process.cwd(), "pnpm-workspace.yaml"))) {
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 async function main() {
-  const instancia = await createCopilotServer();
+  const instancia = await createAgentServer();
   console.log("=================================================");
-  console.log("   🎹 FL COPILOT — Serviço Local (Portão 2) 🎛️   ");
+  console.log("   🎹 FL_AGENT_MUSIC — Serviço Local (Portão 2) 🎛️   ");
   console.log("=================================================");
   console.log(`URL:   http://${instancia.host}:${instancia.port}`);
   console.log(`Token: ${instancia.token}`);
@@ -32,6 +32,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("Falha ao iniciar servidor local do FL Copilot:", err);
+  console.error("Falha ao iniciar servidor local do fl_agent_music:", err);
   process.exit(1);
 });

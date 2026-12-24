@@ -1,7 +1,7 @@
 import * as readline from "readline";
 import * as path from "path";
 import * as dotenv from "dotenv";
-import { FLCopilotAgent, MemoriaProjetoManager, ContextoAgente } from "../src/index.js";
+import { FLAgentMusic, MemoriaProjetoManager, ContextoAgente } from "../src/index.js";
 
 // Carrega variáveis do .env da raiz do projeto
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
@@ -17,7 +17,7 @@ async function main() {
   };
 
   console.log("=================================================");
-  console.log("   🎹 FL COPILOT — Assistente FL Studio 21 🎛️    ");
+  console.log("   🎹 FL_AGENT_MUSIC — Assistente FL Studio 21 🎛️    ");
   console.log("=================================================");
   console.log("Gêneros foco: Synthwave & Ambient");
   console.log("Plugins: Apenas nativos do FL Studio 21\n");
@@ -29,7 +29,7 @@ async function main() {
   const projeto = memoriaManager.carregar(nomeProjeto);
   console.log(`\n[Memória Carregada] Projeto "${projeto.nome}" (BPM: ${projeto.bpm ?? "não definido"}, Tom: ${projeto.tonalidade ?? "não definido"})`);
 
-  const agent = new FLCopilotAgent();
+  const agent = new FLAgentMusic();
   if (agent.isConfigurado()) {
     console.log("✅ Conexão com Gemini configurada com sucesso!\n");
   } else {
@@ -66,7 +66,7 @@ async function main() {
       const resultado = await agent.executarTurno(textoLimpo, historico, ctx);
       historico = resultado.historicoAtualizado;
 
-      console.log(`\n🤖 FL Copilot:\n${resultado.texto}\n`);
+      console.log(`\n🤖 fl_agent_music:\n${resultado.texto}\n`);
     } catch (err: any) {
       console.error(`\n❌ Erro ao processar turno: ${err.message}`);
     }

@@ -11,7 +11,7 @@ namespace
     const juce::Colour kStatusErr   = juce::Colour(0xfff87171);
 }
 
-FLCopilotAudioProcessorEditor::FLCopilotAudioProcessorEditor(FLCopilotAudioProcessor& p)
+FLAgentMusicAudioProcessorEditor::FLAgentMusicAudioProcessorEditor(FLAgentMusicAudioProcessor& p)
     : AudioProcessorEditor(&p), audioProcessor(p)
 {
     setSize(520, 680);
@@ -19,7 +19,7 @@ FLCopilotAudioProcessorEditor::FLCopilotAudioProcessorEditor(FLCopilotAudioProce
     setResizeLimits(420, 500, 960, 1080);
 
     // Cabeçalho
-    tituloLabel.setText("FL Copilot VST3", juce::dontSendNotification);
+    tituloLabel.setText("fl_agent_music VST3", juce::dontSendNotification);
     tituloLabel.setFont(juce::FontOptions(18.0f, juce::Font::bold));
     tituloLabel.setColour(juce::Label::textColourId, kTextPrimary);
     addAndMakeVisible(tituloLabel);
@@ -49,7 +49,7 @@ FLCopilotAudioProcessorEditor::FLCopilotAudioProcessorEditor(FLCopilotAudioProce
 
     tokenInput.setPasswordCharacter('*');
     tokenInput.setText(audioProcessor.tokenLocal, juce::dontSendNotification);
-    tokenInput.setTextToShowWhenEmpty("Cole o FL_COPILOT_TOKEN", kTextMuted);
+    tokenInput.setTextToShowWhenEmpty("Cole o FL_AGENT_TOKEN", kTextMuted);
     tokenInput.setColour(juce::TextEditor::backgroundColourId, kBgPanel);
     tokenInput.setColour(juce::TextEditor::textColourId, kTextPrimary);
     tokenInput.onTextChange = [this] {
@@ -98,16 +98,16 @@ FLCopilotAudioProcessorEditor::FLCopilotAudioProcessorEditor(FLCopilotAudioProce
     };
     addAndMakeVisible(enviarBtn);
 
-    adicionarLogChat("Sistema", "FL Copilot VST3 pronto. Inicie o serviço local ('pnpm run server') e informe o Token.");
+    adicionarLogChat("Sistema", "fl_agent_music VST3 pronto. Inicie o serviço local ('pnpm run server') e informe o Token.");
     atualizarStatusServidor();
 }
 
-void FLCopilotAudioProcessorEditor::paint(juce::Graphics& g)
+void FLAgentMusicAudioProcessorEditor::paint(juce::Graphics& g)
 {
     g.fillAll(kBgDark);
 }
 
-void FLCopilotAudioProcessorEditor::resized()
+void FLAgentMusicAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds().reduced(12);
 
@@ -153,13 +153,13 @@ void FLCopilotAudioProcessorEditor::resized()
     chatHistorico.setBounds(area);
 }
 
-void FLCopilotAudioProcessorEditor::atualizarStatusServidor()
+void FLAgentMusicAudioProcessorEditor::atualizarStatusServidor()
 {
     statusLabel.setText("Conectando...", juce::dontSendNotification);
     statusLabel.setColour(juce::Label::textColourId, kTextMuted);
 
-    juce::Component::SafePointer<FLCopilotAudioProcessorEditor> safeThis(this);
-    CopilotClient::verificarSaude(audioProcessor.urlServidor, [safeThis](CopilotHealthResult res) {
+    juce::Component::SafePointer<FLAgentMusicAudioProcessorEditor> safeThis(this);
+    AgentClient::verificarSaude(audioProcessor.urlServidor, [safeThis](AgentHealthResult res) {
         if (safeThis == nullptr)
             return;
 
@@ -179,7 +179,7 @@ void FLCopilotAudioProcessorEditor::atualizarStatusServidor()
     });
 }
 
-void FLCopilotAudioProcessorEditor::enviarMensagem(const juce::String& textoBruto)
+void FLAgentMusicAudioProcessorEditor::enviarMensagem(const juce::String& textoBruto)
 {
     auto texto = textoBruto.trim();
     if (texto.isEmpty() || aguardandoResposta)
@@ -196,14 +196,14 @@ void FLCopilotAudioProcessorEditor::enviarMensagem(const juce::String& textoBrut
     mensagemInput.clear();
     adicionarLogChat("Você", texto);
 
-    juce::Component::SafePointer<FLCopilotAudioProcessorEditor> safeThis(this);
-    CopilotClient::enviarChat(
+    juce::Component::SafePointer<FLAgentMusicAudioProcessorEditor> safeThis(this);
+    AgentClient::enviarChat(
         audioProcessor.urlServidor,
         audioProcessor.tokenLocal,
         audioProcessor.nomeProjeto.isNotEmpty() ? audioProcessor.nomeProjeto : "ProjetoFL",
         texto,
         historicoConversa,
-        [safeThis](CopilotChatResult res) {
+        [safeThis](AgentChatResult res) {
             if (safeThis == nullptr)
                 return;
 
@@ -214,7 +214,7 @@ void FLCopilotAudioProcessorEditor::enviarMensagem(const juce::String& textoBrut
             {
                 if (res.historicoAtualizado.isArray())
                     safeThis->historicoConversa = res.historicoAtualizado;
-                safeThis->adicionarLogChat("FL Copilot", res.texto);
+                safeThis->adicionarLogChat("fl_agent_music", res.texto);
             }
             else
             {
@@ -223,7 +223,7 @@ void FLCopilotAudioProcessorEditor::enviarMensagem(const juce::String& textoBrut
         });
 }
 
-void FLCopilotAudioProcessorEditor::adicionarLogChat(const juce::String& autor, const juce::String& texto)
+void FLAgentMusicAudioProcessorEditor::adicionarLogChat(const juce::String& autor, const juce::String& texto)
 {
     juce::String linha = "[" + autor + "] " + texto + "\n\n";
     chatHistorico.moveCaretToEnd();

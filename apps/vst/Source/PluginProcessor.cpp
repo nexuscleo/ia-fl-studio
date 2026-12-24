@@ -1,22 +1,22 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
-FLCopilotAudioProcessor::FLCopilotAudioProcessor()
+FLAgentMusicAudioProcessor::FLAgentMusicAudioProcessor()
     : AudioProcessor(BusesProperties()
                          .withInput("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput("Output", juce::AudioChannelSet::stereo(), true))
 {
 }
 
-void FLCopilotAudioProcessor::prepareToPlay(double, int)
+void FLAgentMusicAudioProcessor::prepareToPlay(double, int)
 {
 }
 
-void FLCopilotAudioProcessor::releaseResources()
+void FLAgentMusicAudioProcessor::releaseResources()
 {
 }
 
-bool FLCopilotAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const
+bool FLAgentMusicAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const
 {
     if (layouts.getMainOutputChannelSet() != juce::AudioChannelSet::mono()
         && layouts.getMainOutputChannelSet() != juce::AudioChannelSet::stereo())
@@ -28,7 +28,7 @@ bool FLCopilotAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts)
     return true;
 }
 
-void FLCopilotAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
+void FLAgentMusicAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
     // Pass-through puro: NUNCA alocar memória, travar mutex ou fazer rede na thread de áudio.
     juce::ScopedNoDenormals noDenormals;
@@ -39,14 +39,14 @@ void FLCopilotAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juc
         buffer.clear(i, 0, buffer.getNumSamples());
 }
 
-juce::AudioProcessorEditor* FLCopilotAudioProcessor::createEditor()
+juce::AudioProcessorEditor* FLAgentMusicAudioProcessor::createEditor()
 {
-    return new FLCopilotAudioProcessorEditor(*this);
+    return new FLAgentMusicAudioProcessorEditor(*this);
 }
 
-void FLCopilotAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
+void FLAgentMusicAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
 {
-    juce::ValueTree state("FLCopilotState");
+    juce::ValueTree state("FLAgentMusicState");
     state.setProperty("nomeProjeto", nomeProjeto, nullptr);
     state.setProperty("urlServidor", urlServidor, nullptr);
     // Token local NÃO é salvo no .flp por segurança
@@ -54,10 +54,10 @@ void FLCopilotAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
     copyXmlToBinary(*xml, destData);
 }
 
-void FLCopilotAudioProcessor::setStateInformation(const void* data, int sizeInBytes)
+void FLAgentMusicAudioProcessor::setStateInformation(const void* data, int sizeInBytes)
 {
     std::unique_ptr<juce::XmlElement> xmlState(getXmlFromBinary(data, sizeInBytes));
-    if (xmlState != nullptr && xmlState->hasTagName("FLCopilotState"))
+    if (xmlState != nullptr && xmlState->hasTagName("FLAgentMusicState"))
     {
         auto state = juce::ValueTree::fromXml(*xmlState);
         nomeProjeto = state.getProperty("nomeProjeto", "ProjetoFL").toString();
@@ -67,5 +67,5 @@ void FLCopilotAudioProcessor::setStateInformation(const void* data, int sizeInBy
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new FLCopilotAudioProcessor();
+    return new FLAgentMusicAudioProcessor();
 }

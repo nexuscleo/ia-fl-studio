@@ -20,13 +20,13 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@fl-copilot/agent':
+      '@fl-agent-music/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@fl-copilot/midi':
+      '@fl-agent-music/midi':
         specifier: workspace:*
         version: link:../../packages/midi
-      '@fl-copilot/shared':
+      '@fl-agent-music/shared':
         specifier: workspace:*
         version: link:../../packages/shared
     devDependencies:
@@ -42,10 +42,10 @@ importers:
 
   packages/agent:
     dependencies:
-      '@fl-copilot/midi':
+      '@fl-agent-music/midi':
         specifier: workspace:*
         version: link:../midi
-      '@fl-copilot/shared':
+      '@fl-agent-music/shared':
         specifier: workspace:*
         version: link:../shared
       '@google/genai':
@@ -67,7 +67,7 @@ importers:
 
   packages/midi:
     dependencies:
-      '@fl-copilot/shared':
+      '@fl-agent-music/shared':
         specifier: workspace:*
         version: link:../shared
       '@tonejs/midi':

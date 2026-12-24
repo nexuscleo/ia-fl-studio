@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer } from "electron";
 
-contextBridge.exposeInMainWorld("flCopilot", {
+contextBridge.exposeInMainWorld("flAgentMusic", {
   obterStatus: () => ipcRenderer.invoke("obter-status"),
   carregarProjeto: (nomeProjeto: string) => ipcRenderer.invoke("carregar-projeto", nomeProjeto),
   enviarMensagem: (payload: { nomeProjeto: string; mensagem: string; historico: any[] }) =>

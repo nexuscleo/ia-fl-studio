@@ -1,7 +1,7 @@
 import { app, BrowserWindow, ipcMain, shell } from "electron";
 import * as path from "path";
 import * as fs from "fs";
-import { FLCopilotAgent, MemoriaProjetoManager, ContextoAgente } from "@fl-copilot/agent";
+import { FLAgentMusic, MemoriaProjetoManager, ContextoAgente } from "@fl-agent-music/agent";
 
 // Carregar variáveis de ambiente .env da raiz usando Node nativo ou fallback
 function carregarEnv() {
@@ -29,7 +29,7 @@ function carregarEnv() {
           }
         }
       } catch (e) {
-        console.warn(`[FL Copilot] Aviso ao ler .env em ${c}:`, e);
+        console.warn(`[fl_agent_music] Aviso ao ler .env em ${c}:`, e);
       }
     }
   }
@@ -39,7 +39,7 @@ carregarEnv();
 
 let mainWindow: BrowserWindow | null = null;
 const memoriaManager = new MemoriaProjetoManager(path.resolve(process.cwd(), "projetos"));
-let agent = new FLCopilotAgent();
+let agent = new FLAgentMusic();
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -47,7 +47,7 @@ function createWindow() {
     height: 820,
     minWidth: 400,
     minHeight: 600,
-    title: "FL Copilot 🎹 — Janela Lateral",
+    title: "fl_agent_music 🎹 — Janela Lateral",
     alwaysOnTop: true, // Mantém ao lado do FL Studio
     autoHideMenuBar: true,
     backgroundColor: "#121318",

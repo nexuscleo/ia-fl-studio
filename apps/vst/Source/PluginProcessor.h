@@ -2,11 +2,11 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
-class FLCopilotAudioProcessor : public juce::AudioProcessor
+class FLAgentMusicAudioProcessor : public juce::AudioProcessor
 {
 public:
-    FLCopilotAudioProcessor();
-    ~FLCopilotAudioProcessor() override = default;
+    FLAgentMusicAudioProcessor();
+    ~FLAgentMusicAudioProcessor() override = default;
 
     void prepareToPlay(double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
@@ -40,5 +40,5 @@ public:
     juce::String urlServidor { "http://127.0.0.1:47832" };
 
 private:
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FLCopilotAudioProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FLAgentMusicAudioProcessor)
 };

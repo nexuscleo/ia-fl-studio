@@ -3,7 +3,7 @@
 #include <juce_core/juce_core.h>
 #include <functional>
 
-struct CopilotHealthResult
+struct AgentHealthResult
 {
     bool ok = false;
     bool geminiConfigurado = false;
@@ -11,7 +11,7 @@ struct CopilotHealthResult
     juce::String erro;
 };
 
-struct CopilotChatResult
+struct AgentChatResult
 {
     bool ok = false;
     juce::String texto;
@@ -20,15 +20,15 @@ struct CopilotChatResult
 };
 
 /**
- * Cliente HTTP assíncrono para o serviço local do FL Copilot (127.0.0.1).
+ * Cliente HTTP assíncrono para o serviço local do fl_agent_music (127.0.0.1).
  * Todas as chamadas rodam em thread separada e retornam na Message Thread via callAsync.
  */
-class CopilotClient
+class AgentClient
 {
 public:
     static void verificarSaude(
         const juce::String& baseUrl,
-        std::function<void(CopilotHealthResult)> onComplete);
+        std::function<void(AgentHealthResult)> onComplete);
 
     static void enviarChat(
         const juce::String& baseUrl,
@@ -36,5 +36,5 @@ public:
         const juce::String& nomeProjeto,
         const juce::String& mensagem,
         const juce::var& historico,
-        std::function<void(CopilotChatResult)> onComplete);
+        std::function<void(AgentChatResult)> onComplete);
 };
