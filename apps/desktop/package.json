@@ -1,0 +1,20 @@
+{
+  "name": "@fl-copilot/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/main/index.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'); fs.mkdirSync('dist/renderer', {recursive:true}); fs.copyFileSync('src/renderer/index.html', 'dist/renderer/index.html');\"",
+    "start": "electron dist/main/index.js"
+  },
+  "dependencies": {
+    "@fl-copilot/agent": "workspace:*",
+    "@fl-copilot/midi": "workspace:*",
+    "@fl-copilot/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "electron": "^45.5.0",
+    "typescript": "^5.6.3"
+  }
+}

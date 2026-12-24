@@ -1,0 +1,31 @@
+{
+  "plugin": "Fruity Parametric EQ 2",
+  "versao_fl": "21.x",
+  "tipo": "EQ",
+  "parametros": [
+    {
+      "indice": 0,
+      "nome_fl": "Band 1 level",
+      "apelido": "banda1_ganho",
+      "tipo": "ganho",
+      "unidade": "dB",
+      "faixa": [-18.0, 18.0]
+    },
+    {
+      "indice": 1,
+      "nome_fl": "Band 2 level",
+      "apelido": "banda2_ganho",
+      "tipo": "ganho",
+      "unidade": "dB",
+      "faixa": [-18.0, 18.0]
+    },
+    {
+      "indice": 2,
+      "nome_fl": "Band 2 frequency",
+      "apelido": "banda2_frequencia",
+      "tipo": "frequencia",
+      "unidade": "Hz",
+      "faixa": [20, 20000]
+    }
+  ]
+}

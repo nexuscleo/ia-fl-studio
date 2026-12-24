@@ -1,0 +1,16 @@
+{
+  "synthwave": {
+    "lufs_alvo_mix": -16.0,
+    "true_peak_alvo": -3.0,
+    "crest_factor_min": 9.0,
+    "crest_factor_max": 15.0,
+    "correlacao_minima": 0.45
+  },
+  "ambient": {
+    "lufs_alvo_mix": -20.0,
+    "true_peak_alvo": -4.0,
+    "crest_factor_min": 12.0,
+    "crest_factor_max": 24.0,
+    "correlacao_minima": 0.35
+  }
+}

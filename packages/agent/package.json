@@ -1,0 +1,28 @@
+{
+  "name": "@fl-copilot/agent",
+  "version": "0.1.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "server": "node dist/server-cli.js"
+  },
+  "dependencies": {
+    "@fl-copilot/shared": "workspace:*",
+    "@fl-copilot/midi": "workspace:*",
+    "@google/genai": "^3.6.1",
+    "dotenv": "^16.4.7",
+    "pino": "^9.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.6.3"
+  }
+}
