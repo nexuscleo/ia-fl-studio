@@ -1,17 +1,20 @@
 """
 fl_scripts/fl_agent_music.pyscript
-Script de Piano Roll para FL Studio 2026 (26.2 ou mais novo).
+Script de Piano Roll para FL Studio 2026 (26.2.3.5893, API v46).
 
-Usa o modulo oficial `flpianoroll` (disponivel apenas dentro de scripts de Piano Roll).
-Fase 0 (prova de viabilidade):
-- Se existir %LOCALAPPDATA%\\fl_agent_music\\ipc\\pianoroll_cmd.json, executa a operacao declarada.
-- Caso contrario, oferece um dialogo simples para testar a escrita de um acorde (Am7).
-- Sempre rele as notas do score e grava confirmacao em pianoroll_state.json.
+Descoberta real no FL 26.2.3.5893:
+- os.makedirs() e bloqueado pelo sandbox:
+  SystemError('<built-in function mkdir> returned NULL without setting an exception')
+- Por isso este script NAO chama os.makedirs() e NAO quebra se o I/O de disco
+  estiver bloqueado.
+
+Acoes disponiveis no dialogo:
+0 - Escrever acorde Am7 de teste (A3-C4-E4-G4) e mostrar contagem de notas
+1 - Ler notas atuais (exibe resumo em mensagem)
+2 - Diagnosticar se open() sem os.makedirs funciona no Piano Roll (read-only/write)
 """
 
 import json
-import os
-import time
 
 try:
     import flpianoroll as flp
@@ -20,19 +23,17 @@ except ImportError:
     FL_PR_ENV = False
 
 
-LOCAL_APPDATA = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
-IPC_DIR = os.path.join(LOCAL_APPDATA, "fl_agent_music", "ipc")
-PR_CMD_FILE = os.path.join(IPC_DIR, "pianoroll_cmd.json")
-PR_STATE_FILE = os.path.join(IPC_DIR, "pianoroll_state.json")
+def _notify(title, text):
+    if FL_PR_ENV:
+        try:
+            flp.Utils.ShowMessage(f"{title}\n\n{text}")
+            return
+        except Exception:
+            pass
+    print(f"[{title}] {text}")
 
 
-def _write_json(path, payload):
-    os.makedirs(IPC_DIR, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-
-
-def _dump_score_state(op_name, cmd_id=None, ok=True, error=None):
+def _read_notes_summary():
     score = flp.score
     notes = []
     for i in range(score.noteCount):
@@ -42,58 +43,45 @@ def _dump_score_state(op_name, cmd_id=None, ok=True, error=None):
                 "number": int(n.number),
                 "time": int(n.time),
                 "length": int(n.length),
-                "velocity": round(float(n.velocity), 4),
+                "velocity": round(float(n.velocity), 3),
                 "color": int(n.color),
             }
         )
-    payload = {
-        "id": cmd_id,
-        "op": op_name,
-        "ok": ok,
-        "error": error,
-        "timestamp": time.time(),
-        "ppq": int(score.PPQ),
-        "note_count": len(notes),
-        "notes": notes,
-    }
-    _write_json(PR_STATE_FILE, payload)
-    return payload
-
-
-def _add_notes(notes_list):
-    score = flp.score
-    for item in notes_list:
-        note = flp.Note()
-        note.number = int(item["number"])
-        note.time = int(item["time"])
-        note.length = int(item["length"])
-        note.velocity = float(item.get("velocity", 0.8))
-        note.color = int(item.get("color", 0))
-        score.addNote(note)
+    return int(score.PPQ), notes
 
 
 def _apply_am7_chord_test():
-    """Escreve um acorde Am7 de 1 compasso (A3-C4-E4-G4) no inicio do Piano Roll."""
     score = flp.score
     ppq = int(score.PPQ)
     length = ppq * 4
     chord = [
-        {"number": 57, "time": 0, "length": length, "velocity": 0.8, "color": 0},
-        {"number": 60, "time": 0, "length": length, "velocity": 0.78, "color": 0},
-        {"number": 64, "time": 0, "length": length, "velocity": 0.78, "color": 0},
-        {"number": 67, "time": 0, "length": length, "velocity": 0.75, "color": 0},
+        (57, 0, length, 0.80, 0),  # A3
+        (60, 0, length, 0.78, 0),  # C4
+        (64, 0, length, 0.78, 0),  # E4
+        (67, 0, length, 0.75, 0),  # G4
     ]
-    _add_notes(chord)
+    for number, start, dur, vel, color in chord:
+        note = flp.Note()
+        note.number = number
+        note.time = start
+        note.length = dur
+        note.velocity = vel
+        note.color = color
+        score.addNote(note)
 
 
 def createDialog():
     form = flp.ScriptDialog(
-        "fl_agent_music (Fase 0)",
-        "Executa o comando pendente em pianoroll_cmd.json ou escreve acorde Am7 de teste.",
+        "fl_agent_music (Piano Roll)",
+        "FL 2026.2.3 (sandbox seguro, sem os.makedirs).",
     )
     form.addInputCombo(
         "Acao",
-        ["Executar comando IPC (ou Am7 se vazio)", "Ler notas atuais", "Escrever acorde Am7 de teste"],
+        [
+            "Escrever acorde Am7 de teste",
+            "Ler notas atuais",
+            "Testar se open() funciona no sandbox",
+        ],
         0,
     )
     return form
@@ -103,35 +91,31 @@ def apply(form):
     if not FL_PR_ENV:
         return
 
-    action = form.getInputValue("Acao") if form is not None else 0
+    action = int(form.getInputValue("Acao")) if form is not None else 0
+
+    if action == 0:
+        _apply_am7_chord_test()
+        ppq, notes = _read_notes_summary()
+        _notify(
+            "fl_agent_music — Teste (c) OK",
+            f"Acorde Am7 adicionado! PPQ={ppq} | Total de notas={len(notes)}",
+        )
+        return
 
     if action == 1:
-        _dump_score_state("read")
+        ppq, notes = _read_notes_summary()
+        preview = json.dumps(notes[:12], ensure_ascii=False)
+        _notify(
+            "fl_agent_music — Notas lidas",
+            f"PPQ={ppq} | Total={len(notes)}\nPrimeiras notas:\n{preview}",
+        )
         return
 
     if action == 2:
-        _apply_am7_chord_test()
-        _dump_score_state("write_am7_test")
-        return
-
-    # Modo padrao: executar comando IPC se existir
-    if os.path.isfile(PR_CMD_FILE):
+        test_path = r"C:\Users\clrtj\AppData\Local\fl_agent_music\ipc\pianoroll_probe.txt"
         try:
-            with open(PR_CMD_FILE, "r", encoding="utf-8") as f:
-                cmd = json.load(f)
-            cmd_id = cmd.get("id")
-            op = cmd.get("op")
-            if op == "read":
-                _dump_score_state("read", cmd_id=cmd_id)
-            elif op == "write_notes":
-                if cmd.get("clear_all", False):
-                    flp.score.clearNotes(True)
-                _add_notes(cmd.get("notes") or [])
-                _dump_score_state("write_notes", cmd_id=cmd_id)
-            else:
-                _dump_score_state(op or "unknown", cmd_id=cmd_id, ok=False, error="operation_not_allowed")
+            with open(test_path, "w", encoding="utf-8") as f:
+                f.write("ok")
+            _notify("fl_agent_music — open()", f"SUPORTADO: gravou {test_path}")
         except Exception as exc:
-            _dump_score_state("ipc_error", ok=False, error=str(exc))
-    else:
-        _apply_am7_chord_test()
-        _dump_score_state("write_am7_test")
+            _notify("fl_agent_music — open()", f"BLOQUEADO no sandbox:\n{repr(exc)}")
