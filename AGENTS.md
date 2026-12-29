@@ -36,8 +36,8 @@ Este arquivo define as regras obrigatórias para qualquer agente de IA ou desenv
 
 ## Estado atual das fases
 - [x] **Branch `legacy`** criada com snapshot do projeto anterior.
-- [~] **Fase 0 — Auditoria e Viabilidade:** scripts instalados no FL `26.2.3.5893`; aguardando teste real com `loopMIDI` + FL aberto.
-- [~] **Fase 1 — Ponte Confiável:** `src/fl_agent_music/bridge/` + `scripts/instalar.py` + `tests/test_bridge.py` (6/6 passing no FL simulado); aguardando probe real.
+- [~] **Fase 0 — Auditoria e Viabilidade:** **(a) e (b) COMPROVADOS ao vivo** no FL `26.2.3.5893` (API v46) via SysEx; falta apenas **(c)** teste manual do `.pyscript` no Piano Roll.
+- [x] **Fase 1 — Ponte Confiável:** SysEx puro via `loopMIDI` (`device_fl_agent_music.py` + `src/fl_agent_music/bridge/`), testado ao vivo (`ping`, `project.get_state`, `mixer.set_volume` + readback + restore) e 7/7 no `pytest`.
 - [ ] **Fase 2 — Ferramentas (leitura → escrita):** por domínio, com confirmação pós-escrita.
 - [ ] **Fase 3 — Cérebro Gemini & Autonomia:** `thought_signature`, snapshots, reversão, `PARAR`.
 - [ ] **Fase 4 — Composição & Revisão:** Piano Roll, synthwave/ambient, diagnóstico com evidências.
@@ -46,7 +46,7 @@ Este arquivo define as regras obrigatórias para qualquer agente de IA ou desenv
 
 ## Ambiente local detectado
 - FL Studio 2026: `C:\Program Files\Image-Line\FL Studio 2026\FL64.exe` (`26.2.3.5893`)
-- Pasta de scripts do usuário: `C:\Users\clrtj\OneDrive\Documentos\Image-Line\FL Studio\Settings\`
-  - `Hardware\` (MIDI Controller scripts)
+- Pasta de scripts do usuário: `C:\Users\clrtj\Documents\Image-Line\FL Studio\Settings\` (não OneDrive!)
+  - `Hardware\` (MIDI Controller scripts — **API v46, sem I/O de disco, transporte SysEx puro**)
   - `Piano roll scripts\` (`.pyscript` com `flpianoroll`)
 - Python: `3.12.4`

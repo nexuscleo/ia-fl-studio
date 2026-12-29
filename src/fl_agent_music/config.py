@@ -37,17 +37,31 @@ def default_ipc_dir() -> Path:
 
 
 def detect_fl_settings_dir() -> Path | None:
-    """Localiza a pasta Settings do usuário do FL Studio (incluindo OneDrive PT-BR)."""
+    """Localiza a pasta Settings do usuário do FL Studio.
+
+    Prioriza FL_USER_DATA_DIR (se definido no .env), depois Documents\\Image-Line
+    (padrão real do FL Studio), e por fim OneDrive.
+    """
+    override = os.environ.get("FL_USER_DATA_DIR", "").strip()
+    if override:
+        base = Path(override)
+        return base / "FL Studio" / "Settings" if (base / "FL Studio").is_dir() or base.name.lower() == "image-line" else base
+
     user = Path.home()
     candidates = [
+        user / "Documents" / "Image-Line" / "FL Studio" / "Settings",
+        user / "Documentos" / "Image-Line" / "FL Studio" / "Settings",
         user / "OneDrive" / "Documentos" / "Image-Line" / "FL Studio" / "Settings",
         user / "OneDrive" / "Documents" / "Image-Line" / "FL Studio" / "Settings",
-        user / "Documentos" / "Image-Line" / "FL Studio" / "Settings",
-        user / "Documents" / "Image-Line" / "FL Studio" / "Settings",
     ]
     for path in candidates:
         if path.is_dir():
             return path
+
+    # Se a pasta base Documents\Image-Line existir mesmo sem Settings ainda:
+    for base in (user / "Documents" / "Image-Line", user / "Documentos" / "Image-Line"):
+        if base.is_dir():
+            return base / "FL Studio" / "Settings"
     return None
 
 

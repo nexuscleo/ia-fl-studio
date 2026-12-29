@@ -60,14 +60,17 @@ def detect_fl_2026() -> dict:
 def detect_fl_settings_dir() -> Path | None:
     user = Path.home()
     candidates = [
-        user / "OneDrive" / "Documentos" / "Image-Line" / "FL Studio" / "Settings",
-        user / "OneDrive" / "Documents" / "Image-Line" / "FL Studio" / "Settings",
         user / "Documents" / "Image-Line" / "FL Studio" / "Settings",
         user / "Documentos" / "Image-Line" / "FL Studio" / "Settings",
+        user / "OneDrive" / "Documentos" / "Image-Line" / "FL Studio" / "Settings",
+        user / "OneDrive" / "Documents" / "Image-Line" / "FL Studio" / "Settings",
     ]
     for path in candidates:
         if path.is_dir():
             return path
+    for base in (user / "Documents" / "Image-Line", user / "Documentos" / "Image-Line"):
+        if base.is_dir():
+            return base / "FL Studio" / "Settings"
     return None
 
 
